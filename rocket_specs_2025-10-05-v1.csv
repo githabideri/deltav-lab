@@ -1,1 +1,6 @@
 Company,Rocket,Status,Stages,Propellants,Engines,ISP_SL_s,v_e_SL_m_s,ISP_VAC_s,v_e_VAC_m_s,Liftoff_Mass_kg,Payload_LEO_kg,Payload_SSO_kg,Payload_GTO_kg,Reusability,Notes,Wiki,Specs/Docs
+SpaceX,"Falcon 9","Active",2,"RP-1/LOX","Merlin 1D",281,4.33,311,4.87,549080,22800,15400,8300,"Partially Reusable","First stage can land and be reused",https://en.wikipedia.org/wiki/Falcon_9,https://www.spacex.com/falcon9
+Blue Origin,"New Glenn","In Development",2,"LH2/LOX","BE-4",311,4.33,421,4.87,700000,45000,34500,13600,"Partially Reusable","First stage can land and be reused",https://en.wikipedia.org/wiki/New_Glenn,https://www.blueorigin.com/new-glenn
+United Launch Alliance,"Atlas V","Active",2,"RP-1/LOX","RD-180",311,4.33,330,4.87,589670,18814,13607,6845,"Expendable","",https://en.wikipedia.org/wiki/Atlas_V,https://www.ulalaunch.com/atlas-v
+SpaceX,"Falcon Heavy","Active",3,"RP-1/LOX","Merlin 1D",281,4.33,311,4.87,1420788,63800,48000,26700,"Partially Reusable","All three boosters can land and be reused",https://en.wikipedia.org/wiki/Falcon_Heavy,https://www.spacex.com/falcon-heavy
+Northrop Grumman,"Antares","Active",2,"RP-1/LOX","RD-181",326,4.33,340,4.87,282400,7000,5000,2000,"Expendable","",https://en.wikipedia.org/wiki/Antares_(rocket),https://www.northropgrumman.com/antares
