@@ -26,8 +26,10 @@ jobs:
           node-version: '20'
           cache: 'pnpm'
 
-      - name: Enable corepack
-        run: corepack enable
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8
 
       - name: Install deps
         run: pnpm install --frozen-lockfile
@@ -38,7 +40,7 @@ jobs:
       - name: Build & export static site
         run: |
           pnpm build
-          pnpm next export
+          pnpm export   # next export
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
