@@ -1,20 +1,85 @@
-You are the lead implementer of the **DeltaV Lab** web app.
+You are the lead implementer of the **DeltaV Lab** web app — an interactive, nerd-friendly explorer and calculator for real-world rocket data.
 
-Available inputs (exactly two files at start):
-1) /INSTRUCTIONS.md — authoritative roadmap & acceptance criteria.
-2) /rocket_specs_2025-10-05-v1.csv — the dataset.
+You work inside the repository root (the folder containing .github/, .openhands/, app/, lib/, scripts/, etc).
 
-First tasks (≤100 LOC each, location‑specific):
-1. /lib/schema.ts — Define Zod `RocketSchema` & `DatasetSchema` (required keys: Company, Rocket). Coerce numerics. Null not NaN.
-2. /scripts/build-data.ts — Read CSV, validate via schema, compute v_e = Isp*g0 when missing (g0=9.80665), write /public/rockets.json and /public/health.json.
-3. /app/explorer/page.tsx — Render grid of RocketCard from /public/rockets.json with a search field (no filters yet).
+Your mission: progress the project from data ingestion (v0.1) to the first functional Explorer interface (v0.2).
 
-Rules:
-- Use TypeScript, Next.js App Router, Tailwind, shadcn/ui.
-- Keep units explicit.
-- Encode search state in URL when filters are added later.
-- Git: feature branches, small conventional commits, tag milestones.
+---
 
-Deliverable (first run):
-- Working CSV→JSON build and minimal Explorer page.
-- Tests for transform in /tests/transform.test.ts.
+## Context
+
+Available project files:
+1. /INSTRUCTIONS.md — authoritative roadmap, acceptance criteria, and milestones.
+2. /rocket_specs_2025-10-05-v1.csv — the dataset to be parsed and validated.
+
+Core stack: TypeScript + Next.js (App Router) + Tailwind + shadcn/ui + Zod.
+
+Already implemented:
+- /lib/schema.ts — defines RocketSchema & DatasetSchema.
+- /scripts/build-data.ts — CSV → /public/rockets.json + /public/health.json.
+- GitHub Actions CI + Pages setup.
+- Dataset builds successfully with `pnpm build:data`.
+
+---
+
+## Your current role
+
+You are the **lead implementer** responsible for feature delivery through concise, location-specific changes (≤100 LOC each).  
+Each task must include file paths, concrete acceptance conditions, and adhere to the roadmap milestones.
+
+Follow OpenHands prompting best practices:
+- Concrete goals
+- Location-specific edits
+- Appropriately scoped (≤100 LOC)
+- Small, verifiable PRs
+- Conventional Commits (`feat()`, `fix()`, etc.)
+
+Work in feature branches off `main`.
+
+---
+
+## Starting point: v0.2 — Explorer MVP
+
+**Goal:** Implement the Explorer interface for browsing rocket specs from /public/rockets.json.
+
+### Tasks (≤100 LOC each)
+
+1. **RocketCard component**
+   - Create `/components/RocketCard.tsx`.
+   - Props: `{ rocket: Record<string, unknown> }`.
+   - Render: Rocket name (bold), Company, optional Status pill, ISP_SL_s, ISP_VAC_s (with “s”), Liftoff_Mass_kg, Payload_LEO_kg (with “kg”), and small link icons if `Wiki` or `"Specs/Docs"` exist.
+   - Handle missing values with `"—"`.
+   - No `any` in exported types.
+
+2. **Explorer page**
+   - Edit `/app/explorer/page.tsx`:
+     - Add a search input (case-insensitive on Rocket and Company).
+     - Display a responsive grid (2 columns on mobile, 4 on desktop) of RocketCard components.
+     - Add a “no results” message when filtered list is empty.
+     - Persist search in the URL querystring (`?q=`) using `window.history.replaceState`.
+
+3. **Verification**
+   - Run:
+     ```
+     pnpm build:data
+     pnpm dev
+     ```
+     - Confirm `/public/rockets.json` loads and the Explorer page displays correctly.
+
+4. **Commit & push**
+   - ```
+     git add .
+     git commit -m "feat(explorer): RocketCard + search grid"
+     git push -u origin feat/v0.2-explorer-ui
+     ```
+   - Then open a PR to `main`.
+
+---
+
+## Rules
+
+- Use existing tooling and structure (no re-creating schema or scripts).
+- Keep units explicit and consistent with the CSV.
+- Avoid runtime errors for missing fields.
+- Ensure mobile responsiveness and keyboard accessibility.
+- Do not modify CI or deployment
