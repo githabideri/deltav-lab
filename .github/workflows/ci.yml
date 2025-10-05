@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Enable corepack (pnpm)
+        run: corepack enable
+
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Build data (CSV → JSON + health.json)
+        run: pnpm build:data
+
+      - name: Type check
+        run: pnpm ts:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test -- --ci
+
+      - name: Build app
+        run: pnpm build
+
+      - name: Upload build artifact (for rollback/debug)
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-build
+          path: |
+            .next
+            public/rockets.json
+            public/health.json
+          retention-days: 14

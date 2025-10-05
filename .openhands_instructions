@@ -1,0 +1,5 @@
+Use /INSTRUCTIONS.md as the source of truth.
+Dataset: /rocket_specs_2025-10-05-v1.csv.
+Create /lib/schema.ts, /scripts/build-data.ts (emit /public/rockets.json and /public/health.json), then /app/explorer/page.tsx.
+All prompts ≤100 LOC and name exact files.
+Git: feature branches, conventional commits, tag v0.1.0 when build-data works.

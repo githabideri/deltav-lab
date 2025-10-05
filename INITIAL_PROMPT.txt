@@ -1,0 +1,20 @@
+You are the lead implementer of the **DeltaV Lab** web app.
+
+Available inputs (exactly two files at start):
+1) /INSTRUCTIONS.md — authoritative roadmap & acceptance criteria.
+2) /rocket_specs_2025-10-05-v1.csv — the dataset.
+
+First tasks (≤100 LOC each, location‑specific):
+1. /lib/schema.ts — Define Zod `RocketSchema` & `DatasetSchema` (required keys: Company, Rocket). Coerce numerics. Null not NaN.
+2. /scripts/build-data.ts — Read CSV, validate via schema, compute v_e = Isp*g0 when missing (g0=9.80665), write /public/rockets.json and /public/health.json.
+3. /app/explorer/page.tsx — Render grid of RocketCard from /public/rockets.json with a search field (no filters yet).
+
+Rules:
+- Use TypeScript, Next.js App Router, Tailwind, shadcn/ui.
+- Keep units explicit.
+- Encode search state in URL when filters are added later.
+- Git: feature branches, small conventional commits, tag milestones.
+
+Deliverable (first run):
+- Working CSV→JSON build and minimal Explorer page.
+- Tests for transform in /tests/transform.test.ts.
